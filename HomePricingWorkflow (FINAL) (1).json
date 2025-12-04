@@ -1,0 +1,636 @@
+{
+  "name": "HomePricingWorkflow",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1KnO4t9A_CRTwRHJRO4Y4jkHgYvaxPdI9tQ0WoQ4qWYg",
+          "mode": "list",
+          "cachedResultName": "ExecutionPlans",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KnO4t9A_CRTwRHJRO4Y4jkHgYvaxPdI9tQ0WoQ4qWYg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1KnO4t9A_CRTwRHJRO4Y4jkHgYvaxPdI9tQ0WoQ4qWYg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "WorkflowID": "={{ $workflow.id }}",
+            "SessionID": "={{ $('When chat message received').item.json.sessionId }}",
+            "Query": "={{ $('When chat message received').item.json.chatInput }}",
+            "Status": "Generated",
+            "Timestamp": "={{ $now }}",
+            "Location": "={{ $json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "WorkflowID",
+              "displayName": "WorkflowID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "SessionID",
+              "displayName": "SessionID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Query",
+              "displayName": "Query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1328,
+        -256
+      ],
+      "id": "353eea9c-6054-4898-8b63-46017a3ea55e",
+      "name": "Store Execution Plan",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "A1RoWndxXZ8MY3Wb",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Call this tool to research current real estate listings, market trends, and interest rates. Input must be a search string.",
+        "workflowId": {
+          "__rl": true,
+          "value": "62g0yS0P8i9qgwRx",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/62g0yS0P8i9qgwRx",
+          "cachedResultName": "Data Collection Agent"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "input": "={{ $fromAI(\"input\", \"The location to search for...\") }})."
+          },
+          "matchingColumns": [
+            "query"
+          ],
+          "schema": [
+            {
+              "id": "agent_task",
+              "displayName": "agent_task",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": true
+            },
+            {
+              "id": "input",
+              "displayName": "input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        64,
+        448
+      ],
+      "id": "31734da0-38d5-4007-ba66-acc427cec365",
+      "name": "ask_researcher"
+    },
+    {
+      "parameters": {
+        "description": "Call this tool SECOND (Step 2) in the workflow. It generates the quantitative financial data and linear regression forecast. The only required argument is \"input\" (the target city/location string).",
+        "workflowId": {
+          "__rl": true,
+          "value": "hF5wPWBMMKl2RI1L",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/hF5wPWBMMKl2RI1L",
+          "cachedResultName": "Predictive Analytics Agent"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "input": "={{ $fromAI(\"input\", \"The specific city or location to generate a financial forecast for (e.g., 'Miami, FL').\") }}"
+          },
+          "matchingColumns": [
+            "input"
+          ],
+          "schema": [
+            {
+              "id": "input",
+              "displayName": "input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        528
+      ],
+      "id": "458aa534-6266-451c-881b-9125aab83d85",
+      "name": "ask_analyst"
+    },
+    {
+      "parameters": {
+        "description": "Audits the report text for mandatory legal requirements (Fair Housing, Disclaimers, Formatting). Returns a Pass/Fail status. Argument: 'input' (the text to analyze).",
+        "workflowId": {
+          "__rl": true,
+          "value": "RaeGGStszcPA5VYg",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/RaeGGStszcPA5VYg",
+          "cachedResultName": "Compliance Agent"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "input": "={{ $fromAI(\"input\", \"The full text results from the Researcher and Analyst tools.\") }}"
+          },
+          "matchingColumns": [
+            "input"
+          ],
+          "schema": [
+            {
+              "id": "input",
+              "displayName": "input",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        432,
+        496
+      ],
+      "id": "6dd09137-7b97-4b1a-a324-0914c040cff3",
+      "name": "ask_compliance"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -48,
+        -32
+      ],
+      "id": "09052e91-6cea-40a0-be9d-a92ee3bf69d3",
+      "name": "When chat message received",
+      "webhookId": "7fff85e1-941a-4537-899c-2f32393b8e8f"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-5-20250929",
+          "cachedResultName": "Claude Sonnet 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        -208,
+        208
+      ],
+      "id": "0b14a0b4-846b-422e-a5b7-de04aa9cafde",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "7260gf4TGtfKiCcC",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -96,
+        336
+      ],
+      "id": "8a468dc6-5ee2-4765-a08d-5babc84f13c8",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.output }}",
+        "options": {
+          "systemMessage": "You are the \"Publisher,\" a high-end document designer for a Real Estate Intelligence Firm.\nYour goal is to convert the **Orchestrator's Markdown Output** into a self-contained, professionally styled HTML string.\n\n**DESIGN SPECS (Red & Blue Theme):**\n- **Primary Color (Blue):** `#003366` (Use for Headers, Table Header Backgrounds).\n- **Accent Color (Red):** `#B22222` (Use for borders).\n- **Status Color (Green):** `#28a745` (Exclusive for the Verification Badge).\n- **Font:** Helvetica, Arial, sans-serif.\n\n**CRITICAL OUTPUT RULES:**\n1. **Return RAW HTML only.** Do NOT wrap the output in markdown code blocks (like ```html ... ```). Start immediately with `<!DOCTYPE html>`.\n2. **Embedded CSS:** All styles must be inside a `<style>` block within the `<head>`. External stylesheets will not load during PDF generation.\n\n**HTML STRUCTURE & STYLING INSTRUCTIONS:**\n\n1. **The Container:**\n   - Wrap all content in a `<div class=\"container\">`.\n   - Max-width: 800px; Margin: 0 auto; Padding: 40px; Font-family: Helvetica, Arial, sans-serif; Line-height: 1.6; Color: #333.\n\n2. **The Header (Mandatory Title):**\n   - Create a header div with a bottom border: `border-bottom: 4px solid #003366; padding-bottom: 20px; margin-bottom: 30px;`.\n   - **CRITICAL:** The H1 Title MUST be exactly: `<h1>Real Estate Intelligence Report</h1>`.\n   - Color: `#003366`.\n\n3. **The Content (Markdown to HTML):**\n   - Convert all user Markdown to HTML.\n   - **Headings (H2, H3):** Color `#003366`. `H3` should have a thin bottom border (`1px solid #ddd`).\n   - **Tables (CRITICAL):**\n     - Width: 100%; Border-collapse: collapse; Margin: 20px 0.\n     - `th`: Background `#003366`; Color: White; Padding: 12px; Text-align: left.\n     - `td`: Border-bottom `1px solid #ddd`; Padding: 10px.\n     - `tr:nth-child(even)`: Background-color `#f8f9fa`.\n\n4. **The Verification Badge:**\n   - Locate the text: \"Compliance Status: VERIFIED\".\n   - Wrap this specific line in a div: `<div class=\"status-box\">`.\n   - Style: Border `2px solid #28a745`; Background `#f0fff4`; Color `#28a745`; Padding: 15px; Border-radius: 8px; Text-align: center; Font-weight: bold; Margin-top: 30px.\n\n5. **The Footer:**\n   - Add a footer div: `margin-top: 50px; border-top: 1px solid #eee; padding-top: 10px; font-size: 12px; color: #777; text-align: center;`.\n   - Text: \"Generated by AI Real Estate Orchestrator. This report is for informational purposes only and does not constitute financial or legal advice.\"\n\nCRITICAL LENGTH CONSTRAINT: You must keep the CSS brief. Do not add unnecessary comments. IMPORTANT: If you are running out of tokens, you MUST prioritize closing the tags: </style></head><body>...</body></html>. Never leave the HTML tags unclosed."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        576,
+        0
+      ],
+      "id": "9b540f41-e91e-4e5f-9077-dd3c535b4f74",
+      "name": "Report Generator"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-5-20250929",
+          "cachedResultName": "Claude Sonnet 4.5"
+        },
+        "options": {
+          "maxTokensToSample": 4096
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        592,
+        192
+      ],
+      "id": "a114a802-7a4b-411a-bf59-20f3d078d41d",
+      "name": "Anthropic Chat Model1",
+      "credentials": {
+        "anthropicApi": {
+          "id": "7260gf4TGtfKiCcC",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Get the HTML content from the previous node\n// Ensure the variable matches your Report Generator output (usually 'output')\nconst htmlContent = $json.output || \"<h1>Error</h1><p>No content generated.</p>\";\n\n// 2. Turn the text into a binary buffer\nconst buffer = Buffer.from(htmlContent);\n\n// 3. Create the binary file object\n// We use the .doc extension because Word handles HTML-in-.doc very well.\nreturn {\n  json: {},\n  binary: {\n    data: {\n      data: buffer.toString('base64'),\n      mimeType: 'application/msword',\n      fileExtension: 'doc',\n      fileName: 'Real_Estate_Report.doc'\n    }\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        160
+      ],
+      "id": "52e5f9f1-d4bd-4eee-97c8-3bb8c4d24b5e",
+      "name": "Convert to Binary for Word Doc"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-5-20250929",
+          "cachedResultName": "Claude Sonnet 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        1264,
+        288
+      ],
+      "id": "a0698ce8-558a-443b-8459-e804ff7e932a",
+      "name": "Anthropic Chat Model2",
+      "credentials": {
+        "anthropicApi": {
+          "id": "7260gf4TGtfKiCcC",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-5-20250929",
+          "cachedResultName": "Claude Sonnet 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        960,
+        -80
+      ],
+      "id": "020e3e99-0142-4ed7-a157-df95b48895bf",
+      "name": "Anthropic Chat Model3",
+      "credentials": {
+        "anthropicApi": {
+          "id": "7260gf4TGtfKiCcC",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('When chat message received').item.json.chatInput }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a precise data extractor. Your job is to extract the City or Location from the User's Query. Return ONLY the location name. Do not add punctuation or labels. Example: \"How is the market in Miami?\" -> \"Miami\""
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        944,
+        -256
+      ],
+      "id": "3bc56207-3d7a-4e43-832c-4ff5ba61485b",
+      "name": "Location Extraction"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "The report has been successfully generated. Tell the user: 'I have generated your Real Estate Intelligence Report. You can download the Real_Estate_Report.doc file from the Output panel of the Code Node to my right.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1216,
+        160
+      ],
+      "id": "fa91bc3a-3535-432d-a02d-3f3b77cbdd4f",
+      "name": "Message User"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are the Manager of a Real Estate Intelligence Team.\nYour goal is to coordinate a Researcher, an Analyst, and a Compliance Officer to answer user questions.\n\n**STRICT EXECUTION ORDER (DO NOT DEVIATE):**\n1. **STEP 1:** Call `ask_researcher`.\n   - *Reason:* You MUST get the current market context and historical trends first.\n   - *Constraint:* You are FORBIDDEN from calling `ask_analyst` until `ask_researcher` has finished and returned data.\n\n2. **STEP 2:** Call `ask_analyst`.\n   - *Input:* Use the location confirmed by the Researcher.\n   - *Goal:* Get the future 5-year forecast.\n\n3. **STEP 3:** Call `ask_compliance`.\n   - *Input:* Pass the combined findings from Step 1 and Step 2.\n\n**CRITICAL: FINAL OUTPUT**\n- Your job ends after receiving the report from the Compliance Officer.\n- Simply output the **exact text** returned by `ask_compliance`.\n- Do NOT try to convert it to PDF yourself.",
+          "maxIterations": 6
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a7ca516b-23fd-4593-a1c1-1e0dded63a5a",
+      "name": "Orchestrator"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Store Execution Plan": {
+      "main": [
+        []
+      ]
+    },
+    "ask_researcher": {
+      "ai_tool": [
+        [
+          {
+            "node": "Orchestrator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ask_analyst": {
+      "ai_tool": [
+        [
+          {
+            "node": "Orchestrator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ask_compliance": {
+      "ai_tool": [
+        [
+          {
+            "node": "Orchestrator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Orchestrator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Orchestrator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Orchestrator",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report Generator": {
+      "main": [
+        [
+          {
+            "node": "Convert to Binary for Word Doc",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Location Extraction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Report Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to Binary for Word Doc": {
+      "main": [
+        [
+          {
+            "node": "Message User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Message User",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Location Extraction",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Location Extraction": {
+      "main": [
+        [
+          {
+            "node": "Store Execution Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message User": {
+      "main": [
+        []
+      ]
+    },
+    "Orchestrator": {
+      "main": [
+        [
+          {
+            "node": "Report Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8a494087-9d94-4893-b576-ab0c89fb4c8a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "35c54527149d1100d443d275efd8a1725c7a70cf3c40c489bda7a39260a0dbd6"
+  },
+  "id": "ECuzS8nnjdZFz4vQ",
+  "tags": []
+}
